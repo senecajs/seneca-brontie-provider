@@ -589,7 +589,7 @@ if ('undefined' !== typeof module) {
 'use strict'
 
 const { describe, it, before } = require('node:test')
-const assert = require('node:assert')
+const assert = require('node:assert/strict')
 
 const Seneca = require('seneca')
 
@@ -612,8 +612,8 @@ const LIVE_BASE = process.env.${provider.ENV}_TEST_BASE || '${provider.liveBase}
 describe('${provider.fileBase}', () => {
 
   it('happy', async () => {
-    assert.notEqual(${provider.pluginName}, undefined)
-    assert.notEqual(${provider.pluginName}Doc, undefined)
+    assert.ok(null != ${provider.pluginName})
+    assert.ok(null != ${provider.pluginName}Doc)
 
     const seneca = await makeSeneca()
 
@@ -1955,6 +1955,16 @@ with no server:
 
 \`testopts\` is passed straight to the SDK's test constructor; \`entity\`
 seeds the mock store. See \`test/seed.js\` for the shape.
+
+The tests run on the Node.js test runner (\`node:test\`) with
+\`node:assert/strict\`, on Node.js 24 or later (\`.nvmrc\` selects 24).
+\`npm run build\` compiles \`src/\` and the test messages, and \`npm test\`
+runs the tests:
+
+\`\`\`sh
+npm run build
+npm test
+\`\`\`
 
 `)
     if ('' !== provider.liveBase) {
