@@ -2,7 +2,7 @@
 'use strict'
 
 const { describe, it, before } = require('node:test')
-const assert = require('node:assert')
+const assert = require('node:assert/strict')
 
 const Seneca = require('seneca')
 
@@ -20,8 +20,8 @@ const BasicMessages = require('../dist-test/basic.messages')
 describe('brontie-provider', () => {
 
   it('happy', async () => {
-    assert.notEqual(BrontieProvider, undefined)
-    assert.notEqual(BrontieProviderDoc, undefined)
+    assert.ok(null != BrontieProvider)
+    assert.ok(null != BrontieProviderDoc)
 
     const seneca = await makeSeneca()
 
